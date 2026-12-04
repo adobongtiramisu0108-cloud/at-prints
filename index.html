@@ -212,34 +212,38 @@ const FINISHES = [
   {label:'Special coat', head:'Special coat', choiceLabel:'Coat type', choices:SPECIAL, special:true}
 ];
 const PRINTS = [
-  ["passport", "Passport (24 Pages)", 2, [105, 107, 108, 110], "pc", "Passport"],
-  ["passport2", "Passport (Cover B2B)", 4, [20, 22, 23, 25], "pc", "Passport"],
-  ["boarding", "Boarding Pass / Ticket (Front Only)", 12, [11, 13, 14, 16], "pc", "Boarding Pass / Ticket"],
-  ["boarding2", "Boarding Pass / Ticket (B2B)", 12, [15, 17, 18, 20], "pc", "Boarding Pass / Ticket"],
-  ["polaroid", "Polaroid Mini", 18, [3, 5, 6, 8], "pc", "Polaroid"],
-  ["polaroid2", "Polaroid Square", 18, [4, 6, 7, 9], "pc", "Polaroid"],
-  ["polaroid3", "Polaroid Wide", 10, [5, 7, 8, 10], "pc", "Polaroid"],
-  ["photostr", "Photo Strip", 16, [3, 5, 6, 8], "pc", "Photo Strip"],
-  ["a6postca", "A6 Post Card / Photo / Calendar Print", 8, [9, 11, 12, 14], "pc", "Postcards & Photo Prints"],
-  ["3rpostca", "3R Post Card / Photo / Calendar Print", 10, [10, 12, 13, 15], "pc", "Postcards & Photo Prints"],
-  ["4rpostca", "4R Post Card / Photo / Calendar Print", 10, [11, 13, 14, 16], "pc", "Postcards & Photo Prints"],
-  ["5rpostca", "5R Post Card / Photo / Calendar Print", 10, [13, 15, 16, 18], "pc", "Postcards & Photo Prints"],
-  ["a5poster", "A5 Poster / Photo / Calendar Print", 10, [15, 17, 18, 20], "pc", "Posters"],
-  ["a4poster", "A4 Poster / Photo / Calendar Print", 5, [25, 27, 28, 30], "pc", "Posters"],
-  ["2x2indie", "2x2 in Die Cut Sticker", 12, [5, 7, 8, 10], "pc", "Stickers"],
-  ["4x11hand", "4x11 Hand Banner Front Only 220 GSM", 10, [7, 9, 10, 12], "pc", "Hand Banners"],
-  ["4x11hand2", "4x11 Hand banner B2b 220 GSM", 10, [9, 11, 12, 14], "pc", "Hand Banners"],
-  ["3x8handb", "3x8 Hand Banner Front Only 220 GSM", 12, [6, 8, 9, 11], "pc", "Hand Banners"],
-  ["3x8", "3x8 Hand Banner B2B 220 GSM", 12, [8, 10, 11, 13], "pc", "Hand Banners"],
-  ["ticketh", "Ticket Holder", 10, [25, 27, 28, 30], "pc", "Holders & Toploaders"],
-  ["lollipop", "Lollipop Holder / Backing Card (2.5 x4 in)", 20, [4, 6, 7, 9], "pc", "Holders & Toploaders"],
-  ["toploade", "Toploader", 60, [4, 6, 7, 9], "pc", "Holders & Toploaders"]
+  ["passport","Passport (24 Pages)",2,[105,107,108,110]],
+  ["passport2","Passport (Cover B2B)",1,[20,22,23,25]],
+  ["boarding","Boarding Pass / Ticket (Front Only)",12,[11,13,14,16]],
+  ["boarding2","Boarding Pass / Ticket (B2B)",12,[15,17,18,20]],
+  ["polaroid","Polaroid Mini",18,[3,5,6,8]],
+  ["polaroid2","Polaroid Square",18,[4,6,7,9]],
+  ["polaroid3","Polaroid Wide",10,[5,7,8,10]],
+  ["photostr","Photo Strip",16,[3,5,6,8]],
+  ["a6postca","A6 Post Card / Photo / Calendar Print",8,[9,11,12,14]],
+  ["3rpostca","3R Post Card / Photo / Calendar Print",10,[10,12,13,15]],
+  ["4rpostca","4R Post Card / Photo / Calendar Print",10,[11,13,14,16]],
+  ["5rpostca","5R Post Card / Photo / Calendar Print",10,[13,15,16,18]],
+  ["a5poster","A5 Poster / Photo / Calendar Print",10,[15,17,18,20]],
+  ["a4poster","A4 Poster / Photo / Calendar Print",5,[25,27,28,30]],
+  ["2x2indie","2x2 in Die Cut Sticker",12,[5,7,8,10]],
+  ["4x11hand","4x11 Hand Banner Front Only 220 GSM",10,[7,9,10,12]],
+  ["4x11hand2","4x11 Hand banner B2b 220 GSM",10,[9,11,12,14]],
+  ["3x8handb","3x8 Hand Banner 220 GSM Front Only",12,[6,8,9,11]],
+  ["3x8handb2","3x8 Hand Banner 220 GSM B2B",12,[8,10,11,13]],
+  ["ticketho","Ticket Holder",10,[25,27,28,30]],
+  ["lollipop","Lollipop Holder / Backing Card (2.5 x4 in)",20,[4,6,7,9]],
+  ["toploade","Toploader",60,[4,6,7,9]]
 ];
-/* Prints: [id, name, minimum, [uncoated, glossy, matte, special], unit, category]
-   Other products: [id, name, minimum, [[option label, price], ...], category] */
+/* Other products: [id, name, minimum, [[option label, price], ...]] */
 const OTHERS = [
-  ["memopadw", "Memo Pad With Backing Paper (20 sheets) 3x3 in", 10, [["Standard", 20]], "Memo Pads"],
-  ["memopadn", "Memo Pad No Backing Paper (20 sheets) 3x3 in", 10, [["Standard", 18]], "Memo Pads"]
+  ["memopadw","Memo Pad With Backing Paper (20 sheets) 3x3 in",10,[['Standard',20]]],
+  ["memopadn","Memo Pad No Backing Paper (20 sheets) 3x3 in",10,[['Standard',18]]],
+  ["a4flatde","A4 Flatdesk Monthly Planner (12 sheets)",1,[['Standard',75]]],
+  ["a5flatde","A5 Flatdesk Monthly Planner (12 sheets)",2,[['Standard',40]]],
+  ["a4wallca","A4 Wall Calendar (Wired) Portrait / Landscape",1,[['Standard',180]]],
+  ["a5deskca","A5 Desk Calendar (Wired)",1,[['Standard',115]]],
+  ["customiz","Customized A5 Memo Pad (50 sheets)",2,[['Standard',85]]]
 ];
 
 /* ============================ APP (no need to edit below) ============================ */
