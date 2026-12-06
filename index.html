@@ -572,7 +572,8 @@ $('shareBtn').onclick = async () => {
   try { const f = new File([await pngBlob(lastCanvas)], lastName + '.png', {type:'image/png'}); await navigator.share({files:[f], title:'Order summary', text:lastText}); } catch(e) {}
 };
 $('shareBtn').onclick = async () => {
-  ...
+  if(!lastCanvas) return;
+  try { const f = new File([await pngBlob(lastCanvas)], lastName + '.png', {type:'image/png'}); await navigator.share({files:[f], title:'Order summary', text:lastText}); } catch(e) {}
 };
 
 // ⬇⬇⬇ PASTE THE NEW JS HERE ⬇⬇⬇
