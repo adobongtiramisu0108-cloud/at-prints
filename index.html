@@ -103,6 +103,11 @@ table.pt td.mn{font-size:12px;color:var(--soft);white-space:nowrap;}
 .bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;}
 .bar .info{flex:1;font-size:13px;}
 .bar .info b{display:block;font-size:16px;color:var(--accent);}
+.sendbox{max-width:420px;margin:0 auto 18px;text-align:left;}
+.flow{margin:0 0 14px;padding-left:20px;font-size:13px;line-height:1.6;color:var(--soft);}
+.btn.big{display:block;width:100%;padding:16px 20px;font-size:17px;margin-bottom:10px;border-radius:30px;}
+.btn.big.x{background:var(--ink);color:var(--card);}
+.msg.ok{background:var(--hl);color:var(--accent);text-align:center;}
 </style>
 </head>
 <body>
@@ -155,15 +160,24 @@ table.pt td.mn{font-size:12px;color:var(--soft);white-space:nowrap;}
   </div>
 
   <div class="result" id="result" hidden>
-    <canvas id="preview"></canvas>
-    <div class="acts">
-      <button class="btn sm" type="button" id="dlPdf">⬇ PDF</button>
-      <button class="btn sm" type="button" id="dlPng">⬇ Image (PNG)</button>
-      <button class="btn sm alt" type="button" id="cpTxt">📋 Copy text</button>
-      <button class="btn sm alt" type="button" id="shareBtn" hidden>↗ Share</button>
-    </div>
-    <p id="sendNote"></p>
+  <div class="sendbox">
+    <ol class="flow">
+      <li><b>Tap a button below.</b> Your order image is copied automatically.</li>
+      <li><b>Paste it in the chat</b> that opens (long-press → Paste, or Ctrl/Cmd + V), then press Send.</li>
+    </ol>
+    <button class="btn big" type="button" id="sendMsgr">💬 Send it to Messenger</button>
+    <button class="btn big x" type="button" id="sendX">✖ Send it to X</button>
+    <div class="msg ok" id="copyMsg"></div>
   </div>
+  <canvas id="preview"></canvas>
+  <div class="acts">
+    <button class="btn sm alt" type="button" id="dlPng">⬇ Image (PNG)</button>
+    <button class="btn sm alt" type="button" id="dlPdf">⬇ PDF</button>
+    <button class="btn sm alt" type="button" id="cpTxt">📋 Copy text</button>
+    <button class="btn sm alt" type="button" id="shareBtn" hidden>↗ Share</button>
+  </div>
+  <p id="sendNote"></p>
+</div>
 
   <div class="sec">
     <h2>How to order</h2>
@@ -194,11 +208,13 @@ table.pt td.mn{font-size:12px;color:var(--soft);white-space:nowrap;}
 /* ============================ SETTINGS — edit these ============================ */
 const CONFIG = {
   shop: 'Adobong Tiramisu Prints',
-  contactHandle: '',      // optional, e.g. '@yourhandle' — shown in the "send it to us" note
-  layoutFee: 30,          // ₱ per design (any quantity), if the customer wants you to design their layout
-  dpRate: 0.50,           // down payment
-  rushDays: 4,            // needed in this many days or fewer = rush
-  rushFee: 100            // ₱
+  contactHandle: '@adobongtiramisu',   // now shows in the "send it to us" note and on the summary image
+  messengerLink: 'https://m.me/1352308241298832',
+  xLink: 'https://x.com/adobongtiramisu',
+  layoutFee: 30,
+  dpRate: 0.50,
+  rushDays: 4,
+  rushFee: 100
 };
 
 /* ============================ PRODUCTS — edit prices here ============================
@@ -555,7 +571,31 @@ $('shareBtn').onclick = async () => {
   if(!lastCanvas) return;
   try { const f = new File([await pngBlob(lastCanvas)], lastName + '.png', {type:'image/png'}); await navigator.share({files:[f], title:'Order summary', text:lastText}); } catch(e) {}
 };
+$('shareBtn').onclick = async () => {
+  ...
+};
 
+// ⬇⬇⬇ PASTE THE NEW JS HERE ⬇⬇⬇
+function copyImage(){
+  try{
+    return navigator.clipboard.write([new ClipboardItem({'image/png': pngBlob(lastCanvas)})]).then(()=>true).catch(()=>false);
+  }catch(e){ return Promise.resolve(false); }
+}
+function sendTo(url, where){
+  if(!lastCanvas) return;
+  copyImage().then(ok => {
+    const m = $('copyMsg'); m.className = 'msg ok on';
+    m.textContent = ok
+      ? '✓ Image copied! Paste it in ' + where + ' and press Send.'
+      : 'Couldn’t copy automatically. Tap “Image (PNG)” below, save it, then attach it in ' + where + '.';
+    window.open(url, '_blank');
+  });
+}
+$('sendMsgr').onclick = () => sendTo(CONFIG.messengerLink, 'Messenger');
+$('sendX').onclick = () => sendTo(CONFIG.xLink, 'X');
+// ⬆⬆⬆ END ⬆⬆⬆
+
+renderTables();
 renderTables();
 $('coatNote').innerHTML = '<b>Uncoated</b> comes in glossy or matte paper. Coatings: glossy +' + money(COAT_ADDONS.glossy) + ', matte +' + money(COAT_ADDONS.matte) + ', special +' + money(COAT_ADDONS.special) + ' per piece.<br><b>Special coats:</b> ' + SPECIAL.map(esc).join(', ') + '.';
 refresh();
