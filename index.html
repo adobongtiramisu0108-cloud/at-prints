@@ -108,6 +108,8 @@ table.pt td.mn{font-size:12px;color:var(--soft);white-space:nowrap;}
 .btn.big{display:block;width:100%;padding:16px 20px;font-size:17px;margin-bottom:10px;border-radius:30px;}
 .btn.big.x{background:var(--ink);color:var(--card);}
 .msg.ok{background:var(--hl);color:var(--accent);text-align:center;}
+.pc.off{opacity:.45;cursor:not-allowed;background:transparent;border-style:dashed;font-weight:500;font-size:12px;color:var(--soft);}
+.pc.off:hover{border-color:var(--line);}
 </style>
 </head>
 <body>
@@ -304,7 +306,7 @@ function renderTables(){
       if(p.flat){
         h += '<tr><td class="nm">' + esc(p.name) + '</td><td colspan="4"><div class="flatopts">' + p.opts.map((o, i) => '<button type="button" class="pc" data-pid="' + p.id + '" data-oi="' + i + '" id="c_' + p.id + '_' + i + '">' + (p.opts.length > 1 ? '<small>' + esc(o.label) + '</small>' : '') + money(o.price) + '</button>').join('') + '</div></td><td class="mn">' + minTxt(p) + '</td></tr>';
       } else {
-        h += '<tr><td class="nm">' + esc(p.name) + '</td>' + p.opts.map((o, i) => '<td><button type="button" class="pc" data-pid="' + p.id + '" data-oi="' + i + '" id="c_' + p.id + '_' + i + '">' + money(o.price) + '</button></td>').join('') + '<td class="mn">' + minTxt(p) + '</td></tr>';
+       h += '<tr><td class="nm">' + esc(p.name) + '</td>' + p.opts.map((o, i) => o.price == null ? '<td><span class="pc off">N/A</span></td>' : '<td><button type="button" class="pc" data-pid="' + p.id + '" data-oi="' + i + '" id="c_' + p.id + '_' + i + '">' + money(o.price) + '</button></td>').join('') + '<td class="mn">' + minTxt(p) + '</td></tr>';
       }
     });
   });
