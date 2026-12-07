@@ -197,6 +197,7 @@ table.pt td.mn{font-size:12px;color:var(--soft);white-space:nowrap;}
     <div>50% down payment to start your order, balance after it is printed &amp; received</div>
     <div>Shipping fee is shouldered by the buyer (J&amp;T / Lalamove / Grab / Joyride)</div>
     <div>Please order at least 5 days before your required date. Rush fee: ₱100 for orders needed in 4 days or less</div>
+    <div>Bulk discount on total pieces ordered: 1% off for 10 pcs, 2% for 20, 3% for 30, 4% for 40, 5% for 50 pcs and above</div>
   </div>
 
   <div class="center">
@@ -391,11 +392,15 @@ function renderEst(){
   if(!c.lines.length){ $('est').innerHTML = '<div class="note" style="margin:0;">Add items to see your estimate.</div>'; return; }
   const row = (a, b, cls) => '<div class="r ' + (cls || '') + '"><span>' + a + '</span><span>' + b + '</span></div>';
   let h = row('Subtotal (' + c.pieces + ' pc' + (c.pieces === 1 ? '' : 's') + ')', peso(c.subtotal));
+  if(c.discount) h += row('Bulk discount (' + c.discPct + '% off)', '−' + peso(c.discount));
   if(c.layoutTotal) h += row(layoutLabel(c), peso(c.layoutTotal));
   if(c.rush) h += row('Rush fee', peso(c.rush));
   h += row('Estimated total', peso(c.total), 'tt') + row('Down payment (' + Math.round(CONFIG.dpRate * 100) + '%)', peso(c.dp));
+  const next = CONFIG.discounts.find(t => t[0] > c.pieces);
+  if(next) h += '<div class="s">🎉 Add ' + (next[0] - c.pieces) + ' more pc' + (next[0] - c.pieces === 1 ? '' : 's') + ' to get ' + next[1] + '% off.</div>';
   h += '<div class="s">This is an estimate. Shipping is paid by the buyer and isn’t included. We’ll confirm everything in your quote.</div>';
   $('est').innerHTML = h;
+}
 }
 function refresh(){
   const c = calc();
@@ -441,6 +446,7 @@ function buildText(d){
   const c = d.c, L = ['⋆.˚✮ ORDER SUMMARY ✮˚.⋆', CONFIG.shop, '', 'Name: ' + d.name, 'X: ' + d.x, 'Email: ' + d.email, 'Number: ' + d.phone, 'Preferred contact: ' + d.reach, 'Needed by: ' + niceDate(d.needed) + (c.rush ? '  (RUSH)' : ''), 'Date: ' + d.date, '', 'Items:'];
   c.lines.forEach(x => { const t = desc(x.l); L.push('• ' + x.l.qty + ' ' + x.p.unit + (x.l.qty === 1 ? '' : 's') + ' × ' + t.name + (t.detail ? ' (' + t.detail + ')' : '') + ' @ ' + money(x.o.price) + ' = ' + peso(x.l.qty * x.o.price)); if(x.l.note) L.push('   ↳ ' + x.l.note); if(x.l.exc && x.l.qty < x.p.min) L.push('   ⚠ below the minimum of ' + x.p.min + ' — exception requested'); });
   L.push('', 'Subtotal (' + c.pieces + ' pcs): ' + peso(c.subtotal));
+  if(c.discount) L.push('Bulk discount (' + c.discPct + '% off): -' + peso(c.discount));
   if(c.layoutTotal) L.push(layoutLabel(c) + ': ' + peso(c.layoutTotal));
   if(c.rush) L.push('Rush fee: ' + peso(c.rush));
   L.push('ESTIMATED TOTAL: ' + peso(c.total), Math.round(CONFIG.dpRate * 100) + '% down payment: ' + peso(c.dp));
@@ -497,6 +503,7 @@ function drawSummary(d){
   const line = (label, val, bold) => { font(bold ? 700 : 500, bold ? 40 : 28); ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(label, M, y); ctx.textAlign = 'right'; ctx.fillText(val, colA, y); y += bold ? 62 : 42; };
   y += 4;
   line('Subtotal (' + c.pieces + ' pc' + (c.pieces === 1 ? '' : 's') + ')', peso(c.subtotal));
+  if(c.discount) line('Bulk discount (' + c.discPct + '% off)', '-' + peso(c.discount));
   if(c.layoutTotal) line(layoutLabel(c), peso(c.layoutTotal));
   if(c.rush) line('Rush fee', peso(c.rush));
   ctx.fillStyle = INK; ctx.fillRect(M, y - 8, W - 2*M, 2); y += 40;
