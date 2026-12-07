@@ -216,7 +216,8 @@ const CONFIG = {
   layoutFee: 30,
   dpRate: 0.50,
   rushDays: 4,
-  rushFee: 100
+  rushFee: 100,
+  discounts: [[10,1],[20,2],[30,3],[40,4],[50,5]]   // [total pcs, % off]
 };
 
 /* ============================ PRODUCTS — edit prices here ============================
@@ -328,16 +329,23 @@ function desc(l){
   if(o.special) return {name: p.name + ' — Special coat', detail: l.choice || ''};
   return {name: p.name + ' — ' + o.label, detail: l.choice || ''};
 }
+function discountPct(pieces){
+  let pct = 0;
+  CONFIG.discounts.forEach(t => { if(pieces >= t[0]) pct = t[1]; });
+  return pct;
+}
 function calc(){
   const lines = cart.map(l => ({l, p:prod(l.pid), o:prod(l.pid).opts[l.oi]}));
   const pieces = lines.reduce((s, x) => s + x.l.qty, 0);
   const subtotal = lines.reduce((s, x) => s + x.l.qty * x.o.price, 0);
+  const discPct = discountPct(pieces);
+  const discount = Math.round(subtotal * discPct) / 100;
   const d = daysUntil($('needed').value);
   const rush = (d !== null && d <= CONFIG.rushDays) ? CONFIG.rushFee : 0;
   const designs = $('layout').checked ? Math.max(1, parseInt($('designs').value) || 1) : 0;
   const layoutTotal = designs * CONFIG.layoutFee;
-  const total = subtotal + layoutTotal + rush;
-  return {lines, pieces, subtotal, designs, layoutTotal, rush, days:d, total, dp: Math.round(total * CONFIG.dpRate * 100) / 100};
+  const total = subtotal - discount + layoutTotal + rush;
+  return {lines, pieces, subtotal, discPct, discount, designs, layoutTotal, rush, days:d, total, dp: Math.round(total * CONFIG.dpRate * 100) / 100};
 }
 const effMin = x => x.l.exc ? 1 : x.p.min;
 function layoutLabel(c){ return 'Layout fee (' + c.designs + ' design' + (c.designs === 1 ? '' : 's') + ' × ' + money(CONFIG.layoutFee) + ')'; }
