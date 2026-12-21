@@ -110,6 +110,35 @@ table.pt td.mn{font-size:12px;color:var(--soft);white-space:nowrap;}
 .msg.ok{background:var(--hl);color:var(--accent);text-align:center;}
 .pc.off{opacity:.45;cursor:not-allowed;background:transparent;border-style:dashed;font-weight:500;font-size:12px;color:var(--soft);}
 .pc.off:hover{border-color:var(--line);}
+
+/* ---------- The Almost Planner (build your own) ---------- */
+.newlink{display:block;margin:10px 0 4px;padding:12px 14px;border:1.5px dashed var(--accent);border-radius:14px;text-align:center;color:var(--accent);font-weight:700;font-size:13.5px;text-decoration:none;background:var(--hl);}
+.pbanner{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin-bottom:12px;}
+.pstep{margin-top:18px;}
+.ptitle{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;margin-bottom:8px;}
+.ptitle span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;}
+.plab{font-size:11.5px;font-weight:600;color:var(--ink);margin:12px 0 6px;letter-spacing:.04em;}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;}
+.cc{display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--field);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;}
+.cc img{width:100%;height:120px;object-fit:cover;border-radius:8px;}
+.cc.on{border-color:var(--accent);background:var(--hl);font-weight:700;}
+.cc small{color:var(--accent);font-weight:700;}
+.swrow{display:flex;flex-wrap:wrap;gap:8px;}
+.sw{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:18px;padding:6px 12px 6px 7px;background:var(--field);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;}
+.sw i{display:block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background-size:cover;background-position:center;}
+.sw.on{border-color:var(--accent);background:var(--hl);font-weight:700;color:var(--accent);}
+.seccard{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--field);}
+.seccard.on{border-color:var(--accent);background:var(--hl);}
+.sechead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;}
+.secname{font-weight:700;font-size:14px;}
+.secdesc{font-size:12px;color:var(--soft);margin-top:2px;line-height:1.45;}
+.secimg{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin-top:10px;}
+.subopts{margin-top:6px;padding-top:2px;}
+.pcount{font-size:12px;color:var(--accent);font-weight:700;margin-top:8px;}
+.plsum{margin-top:16px;padding:14px;border:1.5px solid var(--accent);border-radius:14px;font-size:13px;}
+.plsum ul{margin:6px 0 0;padding-left:18px;color:var(--soft);line-height:1.55;font-size:12.5px;}
+.plsum .pr{font-weight:700;color:var(--accent);margin-top:8px;}
+.pdetail{margin:6px 0 4px;padding-left:18px;font-size:12px;color:var(--soft);line-height:1.55;}
 </style>
 </head>
 <body>
@@ -120,12 +149,20 @@ table.pt td.mn{font-size:12px;color:var(--soft);white-space:nowrap;}
   </div>
 
   <p class="hint">Prices are <b>per piece</b>. Tap a price to add it to your order — your total updates as you go.</p>
+  <a class="newlink" href="#plannerSec" id="plannerLink">📓 NEW · Build your own planner — The Almost Planner →</a>
 
+  <div class="msg" id="dataWarn"></div>
   <h2 class="t">Products</h2>
   <div class="swipe">Swipe the table sideways to see all finishes →</div>
   <div class="tw"><table class="pt" id="mainTable"></table></div>
   <div class="note" id="coatNote"></div>
   <div class="note">Passport: personalized (we’ll ask for your name, photo &amp; details in chat) or blank to fill in yourself.</div>
+
+  <!-- ===================== THE ALMOST PLANNER ===================== -->
+  <div class="sec" id="plannerSec">
+    <h2 id="plTitle">Build your own planner</h2>
+    <div id="plBuilder"></div>
+  </div>
 
   <!-- ===================== YOUR ORDER ===================== -->
   <div class="sec" id="orderSec">
@@ -246,7 +283,7 @@ const PRINTS = [
   ["5rpostca", "5R Post Card / Photo / Calendar Print", 10, [13, 15, 16, 18], "pc", "Postcards & Photo Prints"],
   ["a5poster", "A5 Poster / Photo / Calendar Print", 10, [15, 17, 18, 20], "pc", "Posters"],
   ["a4poster", "A4 Poster / Photo / Calendar Print", 5, [25, 27, 28, 30], "pc", "Posters"],
-  ["2x2indie", "2x2 in Die Cut Sticker", 12, [5, 7, 8, 10], "pc", "Stickers"],
+  ["2x2indie", "2x2 in Die Cut Sticker (50 pcs)", 1, [80, 82, 83, 85], "pc", "Stickers"],
   ["4x11hand", "4x11 Hand Banner Front Only 220 GSM", 10, [7, 9, 10, 12], "pc", "Hand Banners"],
   ["4x11hand2", "4x11 Hand banner B2b 220 GSM", 10, [9, 11, 12, 14], "pc", "Hand Banners"],
   ["3x8handb", "3x8 Hand Banner 220 GSM Front Only", 12, [6, 8, 9, 11], "pc", "Hand Banners"],
@@ -272,6 +309,78 @@ const OTHERS = [
   ["buttonpi4", "Button Pin Packaging (Backing Card and OPP)", 1, [["Standard", 2]], "Button Pin"]
 ];
 
+/* ============================ THE ALMOST PLANNER — edit here ============================
+   PLANNER_RULES = prices and sheet counts. Your tracker's "Planner Prices" page can generate this block for you (Copy for website).
+   Final planner price = (base + cover + pages + sets) plus the markup %.
+   For the page sections, the two lists are the price for 1, 2, 3, 4, 5 pages: one = "squeeze in one section", monthly = "every month".
+   Photos: upload them to your GitHub repo in an "images" folder (Add file > Upload files),
+   then type the path in the img field, e.g.  img: 'images/planner/savings-jar.jpg'   (img: '' = no photo)
+*/
+const PLANNER_RULES = {
+  base: 20,
+  markup: 20,          // % added on top of the total
+  maxSheets: 90,       // warning if a planner goes over this many sheets
+  covers: {photopaper: 6, chipboard: 11},
+  sections: {
+    recap: 0,
+    savings: {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
+    books:   {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
+    movies:  {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
+    live:    {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
+    map: 0,
+    junk:    {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
+    coffee:  {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
+    matcha:  {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
+    milktea: {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
+    mood:    {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
+    habit:   {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
+    sleep:   {one:[1,2,3,4,5], monthly:[6,12,18,24,30]},
+    monthly: 20,
+    budget: 20,
+    weekly: 30,
+    daily: 30
+  },
+  sheets: {recap:1, map:1, monthly:12, budget:12, weekly:null, daily:null}   // sheets a section adds (null = not counted yet)
+};
+const PLANNER = {
+  name: 'The Almost Planner',
+  tagline: 'Build your own planner: pick a cover, then choose the pages you want inside.',
+  img: '',            // optional banner photo
+  covers: [
+    {id:'photopaper', label:'210 gsm photopaper (laminated)', img:''},
+    {id:'chipboard',  label:'Chipboard board type',           img:''}
+  ],
+  colors: [
+    {label:'Gray (original)', hex:'#9AA0A6', img:''},
+    {label:'Pink',     hex:'#F4A6C0', img:''},
+    {label:'Lavender', hex:'#B9A3E3', img:''},
+    {label:'Blue',     hex:'#7FB2E5', img:''},
+    {label:'Green',    hex:'#8CCB9B', img:''},
+    {label:'Yellow',   hex:'#F6D860', img:''},
+    {label:'Orange',   hex:'#F4A259', img:''},
+    {label:'Red',      hex:'#E0564F', img:''}
+  ],
+  sections: [
+    {id:'recap',   type:'simple', name:'Recap of last year + vision board page', desc:'', img:''},
+    {id:'savings', type:'pages',  name:'Savings Jar', desc:'', img:''},
+    {id:'books',   type:'pages',  name:'The Shelf of Finished Things (Books)', desc:'', img:''},
+    {id:'movies',  type:'pages',  name:'Now Showing (Movies)', desc:'', img:''},
+    {id:'live',    type:'pages',  name:'Live This Year', desc:'Concerts, events, fan meetings, festivals', img:''},
+    {id:'map',     type:'maps',   name:'Where I Wandered', desc:'Your year on the map. Every place you visit gets a splash of color.', options:['International','Domestic'], img:''},
+    {id:'junk',    type:'pages',  name:'Junk Journal',   desc:'', shapes:['Square','Round'], img:''},
+    {id:'coffee',  type:'pages',  name:'Coffee Journal', desc:'', shapes:['Square','Round'], img:''},
+    {id:'matcha',  type:'pages',  name:'Matcha Journal', desc:'', shapes:['Square','Round'], img:''},
+    {id:'milktea', type:'pages',  name:'Milktea Journal', desc:'', shapes:['Square','Round'], img:''},
+    {id:'mood',    type:'pages',  name:'Mood and Energy Tracker', desc:'', img:''},
+    {id:'habit',   type:'pages',  name:'Habit Tracker', desc:'', img:''},
+    {id:'sleep',   type:'pages',  name:'Sleep Tracker', desc:'', img:''},
+    {id:'monthly', type:'set',    name:'Monthly Planner', note:'Automatically a set of 12', img:''},
+    {id:'budget',  type:'set',    name:'Monthly Budget Tracker', note:'Automatically a set of 12', img:''},
+    {id:'weekly',  type:'set',    name:'Weekly Planner', note:'Automatically a set for the whole year', img:''},
+    {id:'daily',   type:'set',    name:'Daily Schedule', note:'Automatically a set for the whole year', img:''}
+  ]
+};
+
 /* ============================ APP (no need to edit below) ============================ */
 const $ = id => document.getElementById(id);
 const money = n => { n = Math.round((Number(n)||0)*100)/100; return '₱' + n.toLocaleString('en-PH', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}); };
@@ -280,8 +389,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 $('shopName').textContent = CONFIG.shop;
 
 const PRODUCTS = [];
-PRINTS.forEach(r => PRODUCTS.push({id:r[0], name:r[1], min:r[2], unit:r[4]||'pc', cat:r[5]||'Others', opts:FINISHES.map((f,i)=>Object.assign({}, f, {price:r[3][i]}))}));
-OTHERS.forEach(r => PRODUCTS.push({id:r[0], name:r[1], min:r[2], unit:'pc', cat:r[4]||'Others', flat:true, opts:r[3].map(o=>({label:o[0], head:o[0], price:o[1]}))}));
+let DATA_WARN = '';
+/* If a row in PRINTS / OTHERS is broken (usually a missing comma between two rows), skip it and show a warning instead of a blank page */
+const okRow = r => Array.isArray(r) && r.length >= 4 && Array.isArray(r[3]);
+if(PRINTS.some(r => !okRow(r)) || OTHERS.some(r => !okRow(r))) DATA_WARN = 'There is a typo in the product list code (often a missing comma at the end of a row, right before a row you added). Some rows were skipped.';
+PRINTS.filter(okRow).forEach(r => PRODUCTS.push({id:r[0], name:r[1], min:r[2], unit:r[4]||'pc', cat:r[5]||'Others', opts:FINISHES.map((f,i)=>Object.assign({}, f, {price:r[3][i]}))}));
+OTHERS.filter(okRow).forEach(r => PRODUCTS.push({id:r[0], name:r[1], min:r[2], unit:'pc', cat:r[4]||'Others', flat:true, opts:r[3].map(o=>({label:o[0], head:o[0], price:o[1]}))}));
 const prod = id => PRODUCTS.find(p => p.id === id);
 
 let cart = [];   // {lid, pid, oi, choice, sub, qty}
@@ -299,6 +412,7 @@ function niceDate(s){ const d = new Date(s + 'T00:00:00'); return isNaN(d) ? s :
 
 /* ---------- tables ---------- */
 function renderTables(){
+  const dw = $('dataWarn'); if(dw){ dw.textContent = DATA_WARN ? '⚠ ' + DATA_WARN : ''; dw.className = DATA_WARN ? 'msg on' : 'msg'; }
   const cats = []; PRODUCTS.forEach(p => { if(!cats.includes(p.cat)) cats.push(p.cat); });
   const minTxt = p => p.min === 1 ? 'none' : p.min + ' ' + esc(p.unit) + 's';
   let h = '<thead><tr><th>Product</th>' + FINISHES.map(f => '<th>' + esc(f.head) + '</th>').join('') + '<th>Min. order</th></tr></thead><tbody>';
@@ -324,10 +438,126 @@ function cellClick(e){
 }
 $('mainTable').addEventListener('click', cellClick);
 
+/* ---------- The Almost Planner: builder ---------- */
+const PB = {material:'', color:'', secs:{}, qty:1};   // what the customer is building right now
+let PL = null;                                        // the planner that is in the order
+const secOf = id => PLANNER.sections.find(s => s.id === id);
+const imgTag = (src, cls) => src ? '<img class="' + cls + '" src="' + esc(src) + '" alt="" loading="lazy" onerror="this.remove()">' : '';
+function secState(sec){
+  if(!PB.secs[sec.id]) PB.secs[sec.id] = {on:false, mode:'one', pages:1, shape:(sec.shapes||[])[0]||'', maps:[]};
+  return PB.secs[sec.id];
+}
+function secPrice(sec, st){
+  const r = PLANNER_RULES.sections[sec.id];
+  if(sec.type === 'pages'){ const tbl = r && r[st.mode === 'monthly' ? 'monthly' : 'one']; return (tbl && tbl[st.pages - 1]) || 0; }
+  if(sec.type === 'maps') return (Number(r) || 0) * st.maps.length;
+  return Number(r) || 0;
+}
+function secSheets(sec, st){
+  if(sec.type === 'pages') return st.mode === 'monthly' ? st.pages * 12 : st.pages;
+  const s = PLANNER_RULES.sheets[sec.id];
+  if(sec.type === 'maps') return (Number(s) || 0) * st.maps.length;
+  return s == null ? null : Number(s);
+}
+function plannerInfo(cfg){
+  const R = PLANNER_RULES;
+  const cover = PLANNER.covers.find(c => c.id === cfg.material), color = PLANNER.colors.find(c => c.label === cfg.color);
+  let raw = (R.base || 0) + (cover ? (R.covers[cover.id] || 0) : 0);
+  let sheets = 0, fullYear = 0, count = 0;
+  const detail = ['Cover: ' + (cover ? cover.label : '—') + ', ' + (color ? color.label : '—')];
+  PLANNER.sections.forEach(sec => {
+    const st = cfg.secs[sec.id]; if(!st || !st.on) return;
+    count++; raw += secPrice(sec, st);
+    const sh = secSheets(sec, st); if(sh == null) fullYear++; else sheets += sh;
+    if(sec.type === 'pages') detail.push(sec.name + (st.shape ? ' (' + st.shape + ')' : '') + ': ' + (st.mode === 'monthly' ? st.pages + ' page' + (st.pages === 1 ? '' : 's') + ' every month (' + sh + ' pages)' : st.pages + ' page' + (st.pages === 1 ? '' : 's') + ' in one section'));
+    else if(sec.type === 'maps') detail.push(sec.name + ': ' + st.maps.join(' + '));
+    else if(sec.type === 'set') detail.push(sec.name + ' (' + String(sec.note || '').replace(/^Automatically /i, '').replace(/^a /, '') + ')');
+    else detail.push(sec.name);
+  });
+  const unit = Math.round(raw * (1 + (R.markup || 0) / 100) * 100) / 100;
+  return {raw, unit, total: Math.round(unit * cfg.qty * 100) / 100, quoted: unit <= 0, detail, sheets, fullYear, count, qty: cfg.qty, over: sheets > R.maxSheets, max: R.maxSheets};
+}
+function secCard(sec){
+  const st = secState(sec), on = st.on;
+  let h = '<div class="seccard ' + (on ? 'on' : '') + '"><div class="sechead"><div><div class="secname">' + esc(sec.name) + '</div>' +
+    (sec.desc ? '<div class="secdesc">' + esc(sec.desc) + '</div>' : '') + (sec.type === 'set' && sec.note ? '<div class="secdesc">' + esc(sec.note) + '</div>' : '') + '</div>' +
+    '<button type="button" class="cb ' + (on ? 'on' : '') + '" data-ps="' + sec.id + '">' + (on ? '✓ Added' : '+ Add') + '</button></div>' + imgTag(sec.img, 'secimg');
+  if(on){
+    h += '<div class="subopts">';
+    if(sec.shapes) h += '<div class="plab">Shape</div><div class="chipset">' + sec.shapes.map(s => '<button type="button" class="cb ' + (st.shape === s ? 'on' : '') + '" data-shape="' + sec.id + '" data-v="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>';
+    if(sec.type === 'pages'){
+      h += '<div class="plab">Where should these pages go?</div><div class="chipset">' +
+        '<button type="button" class="cb ' + (st.mode === 'one' ? 'on' : '') + '" data-mode="' + sec.id + '" data-v="one">Squeeze in one section</button>' +
+        '<button type="button" class="cb ' + (st.mode === 'monthly' ? 'on' : '') + '" data-mode="' + sec.id + '" data-v="monthly">Every month</button></div>';
+      h += '<div class="plab">' + (st.mode === 'monthly' ? 'How many pages every month?' : 'How many pages?') + '</div><div class="chipset">' + [1,2,3,4,5].map(n => '<button type="button" class="cb ' + (st.pages === n ? 'on' : '') + '" data-pg="' + sec.id + '" data-v="' + n + '">' + n + '</button>').join('') + '</div>';
+      const n = secSheets(sec, st);
+      h += '<div class="pcount">= ' + n + ' page' + (n === 1 ? '' : 's') + ' in total</div>';
+    }
+    if(sec.type === 'maps') h += '<div class="plab">Which maps? (pick one or both)</div><div class="chipset">' + (sec.options || ['International','Domestic']).map(m => '<button type="button" class="cb ' + (st.maps.includes(m) ? 'on' : '') + '" data-map="' + sec.id + '" data-v="' + esc(m) + '">' + esc(m) + '</button>').join('') + '</div>';
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function renderPlanner(){
+  const y = window.scrollY;
+  let h = imgTag(PLANNER.img, 'pbanner') + '<p class="note" style="margin:0 0 6px;">' + esc(PLANNER.tagline) + '</p>';
+  h += '<div class="pstep"><div class="ptitle"><span>1</span> Cover</div><div class="plab">Material</div><div class="cgrid">' +
+    PLANNER.covers.map(c => '<button type="button" class="cc ' + (PB.material === c.id ? 'on' : '') + '" data-pm="' + esc(c.id) + '">' + imgTag(c.img, '') + '<span>' + esc(c.label) + '</span>' + (c.price ? '<small>+' + money(c.price) + '</small>' : '') + '</button>').join('') + '</div>' +
+    '<div class="plab">Color</div><div class="swrow">' +
+    PLANNER.colors.map((c, i) => '<button type="button" class="sw ' + (PB.color === c.label ? 'on' : '') + '" data-pc="' + i + '"><i style="background-color:' + esc(c.hex) + ';' + (c.img ? 'background-image:url(' + esc(c.img) + ');' : '') + '"></i>' + esc(c.label) + '</button>').join('') + '</div></div>';
+  h += '<div class="pstep"><div class="ptitle"><span>2</span> Pages — choose what you want inside</div>' + PLANNER.sections.map(secCard).join('') + '</div>';
+  const on = PLANNER.sections.filter(s => secState(s).on);
+  const cfg = {material: PB.material, color: PB.color, qty: PB.qty, secs: PB.secs};
+  const pi = plannerInfo(cfg);
+  h += '<div class="plsum"><b>Your planner</b><ul>' + (PB.material || PB.color || on.length ? pi.detail.map(t => '<li>' + esc(t) + '</li>').join('') : '<li>Nothing picked yet</li>') + '</ul>' +
+    '<div class="pcount">' + on.length + ' section' + (on.length === 1 ? '' : 's') + ' · ' + pi.sheets + ' sheet' + (pi.sheets === 1 ? '' : 's') + (pi.fullYear ? ' + full-year set' + (pi.fullYear > 1 ? 's' : '') : '') + ' (max ' + pi.max + ')</div>' +
+    (pi.over ? '<div class="msg on">⚠ This planner is about ' + pi.sheets + ' sheets, over our ' + pi.max + '-sheet maximum. Please remove a section or choose fewer pages to continue.</div>' : '') +
+    '<div class="pr">' + (pi.quoted ? 'Price: we’ll quote this after we review your choices' : money(pi.unit) + ' each') + '</div>' +
+    '<div class="stepper" style="margin-top:10px;"><span style="font-size:12.5px;">How many planners?</span><button type="button" data-plq="-1" aria-label="Less">−</button><span class="q">' + PB.qty + '</span><button type="button" data-plq="1" aria-label="More">+</button></div>' +
+    '<div class="msg" id="plMsg"></div>' +
+    '<div class="center" style="margin-top:12px;"><button type="button" class="btn" data-pladd="1"' + (pi.over ? ' disabled' : '') + '>' + (PL ? 'Update my order' : 'Add to my order') + '</button></div></div>';
+  $('plBuilder').innerHTML = h;
+  $('plTitle').textContent = PLANNER.name + ' — build your own';
+  window.scrollTo(0, y);
+}
+function addPlanner(){
+  const bad = [];
+  if(!PB.material) bad.push('Choose a cover material.');
+  if(!PB.color) bad.push('Choose a cover color.');
+  const on = PLANNER.sections.filter(s => secState(s).on);
+  if(!on.length) bad.push('Add at least one page section.');
+  on.filter(s => s.type === 'maps' && !secState(s).maps.length).forEach(s => bad.push(s.name + ': choose International and/or Domestic.'));
+  const pinfo = plannerInfo({material: PB.material, color: PB.color, qty: PB.qty, secs: PB.secs});
+  if(pinfo.over) bad.push('This planner is over the ' + pinfo.max + '-sheet maximum. Please reduce it first.');
+  const m = $('plMsg');
+  if(bad.length){ m.className = 'msg on'; m.innerHTML = bad.map(esc).join('<br>'); return; }
+  PL = {material: PB.material, color: PB.color, qty: PB.qty, secs: {}};
+  on.forEach(s => { PL.secs[s.id] = JSON.parse(JSON.stringify(secState(s))); });
+  invalidate(); refresh(); renderPlanner();
+  const m2 = $('plMsg'); m2.className = 'msg ok on'; m2.textContent = '✓ Added to your order. Scroll down to “Your order” to review it.';
+}
+$('plBuilder').addEventListener('click', e => {
+  const t = e.target.closest('button'); if(!t) return;
+  const d = t.dataset;
+  if(d.pladd){ addPlanner(); return; }
+  if(d.pm){ PB.material = PB.material === d.pm ? '' : d.pm; }
+  else if(d.pc !== undefined){ const c = PLANNER.colors[parseInt(d.pc)]; PB.color = PB.color === c.label ? '' : c.label; }
+  else if(d.ps){ const st = secState(secOf(d.ps)); st.on = !st.on; }
+  else if(d.shape){ secState(secOf(d.shape)).shape = d.v; }
+  else if(d.mode){ secState(secOf(d.mode)).mode = d.v; }
+  else if(d.pg){ secState(secOf(d.pg)).pages = parseInt(d.v); }
+  else if(d.map){ const st = secState(secOf(d.map)), i = st.maps.indexOf(d.v); if(i < 0) st.maps.push(d.v); else st.maps.splice(i, 1); }
+  else if(d.plq){ PB.qty = Math.max(1, PB.qty + parseInt(d.plq)); }
+  else return;
+  renderPlanner();
+});
+$('plannerLink').addEventListener('click', e => { e.preventDefault(); $('plannerSec').scrollIntoView({behavior:'smooth'}); });
+
 /* ---------- order ---------- */
 function desc(l){
   const p = prod(l.pid), o = p.opts[l.oi];
   if(o.special) return {name: p.name + ' — Special coat', detail: l.choice || ''};
+  if(o.label === 'Standard') return {name: p.name, detail: ''};
   return {name: p.name + ' — ' + o.label, detail: l.choice || ''};
 }
 function discountPct(pieces){
@@ -338,22 +568,32 @@ function discountPct(pieces){
 function calc(){
   const lines = cart.map(l => ({l, p:prod(l.pid), o:prod(l.pid).opts[l.oi]}));
   const pieces = lines.reduce((s, x) => s + x.l.qty, 0);
-  const subtotal = lines.reduce((s, x) => s + x.l.qty * x.o.price, 0);
+  const printsSub = lines.reduce((s, x) => s + x.l.qty * x.o.price, 0);
   const discPct = discountPct(pieces);
-  const discount = Math.round(subtotal * discPct) / 100;
+  const discount = Math.round(printsSub * discPct) / 100;      // the bulk discount applies to the prints, not the planner
+  const pl = PL ? plannerInfo(PL) : null;
+  const subtotal = printsSub + (pl ? pl.total : 0);
   const d = daysUntil($('needed').value);
   const rush = (d !== null && d <= CONFIG.rushDays) ? CONFIG.rushFee : 0;
   const designs = $('layout').checked ? Math.max(1, parseInt($('designs').value) || 1) : 0;
   const layoutTotal = designs * CONFIG.layoutFee;
   const total = subtotal - discount + layoutTotal + rush;
-  return {lines, pieces, subtotal, discPct, discount, designs, layoutTotal, rush, days:d, total, dp: Math.round(total * CONFIG.dpRate * 100) / 100};
+  return {lines, pieces, printsSub, subtotal, pl, discPct, discount, designs, layoutTotal, rush, days:d, total, dp: Math.round(total * CONFIG.dpRate * 100) / 100};
 }
 const effMin = x => x.l.exc ? 1 : x.p.min;
 function layoutLabel(c){ return 'Layout fee (' + c.designs + ' design' + (c.designs === 1 ? '' : 's') + ' × ' + money(CONFIG.layoutFee) + ')'; }
 function renderLines(){
   const c = calc();
-  if(!c.lines.length){ $('lines').innerHTML = '<div class="empty">Nothing here yet. Tap a price in the table above to add it.</div>'; return; }
-  $('lines').innerHTML = c.lines.map(x => {
+  if(!c.lines.length && !c.pl){ $('lines').innerHTML = '<div class="empty">Nothing here yet. Tap a price in the table above to add it.</div>'; return; }
+  let plHtml = '';
+  if(c.pl){
+    plHtml = '<div class="line"><div class="top"><div class="nm">📓 ' + esc(PLANNER.name) + '<small>' + (c.pl.quoted ? 'price to be quoted' : money(c.pl.unit) + ' each') + ' · ' + c.pl.sheets + ' sheets · ' + c.pl.count + ' section' + (c.pl.count === 1 ? '' : 's') + '</small></div>' +
+      '<div class="stepper"><button type="button" data-pl="q-" aria-label="Less">−</button><span class="q">' + PL.qty + '</span><button type="button" data-pl="q+" aria-label="More">+</button></div>' +
+      '<div class="amt">' + (c.pl.quoted ? 'To quote' : money(c.pl.total)) + '</div></div>' +
+      '<ul class="pdetail">' + c.pl.detail.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
+      '<div><button type="button" class="lk" data-pl="edit">Edit planner</button><button type="button" class="lk" data-pl="rm">Remove</button></div></div>';
+  }
+  $('lines').innerHTML = plHtml + c.lines.map(x => {
     const d = desc(x.l), o = x.o;
     let opts = '';
     if(o.choices){
@@ -370,6 +610,15 @@ function renderLines(){
   }).join('');
 }
 $('lines').addEventListener('click', e => {
+  const pb = e.target.closest('button[data-pl]');
+  if(pb && PL){
+    const a = pb.dataset.pl;
+    if(a === 'q+') PL.qty++;
+    else if(a === 'q-'){ if(PL.qty > 1) PL.qty--; else PL = null; }
+    else if(a === 'rm') PL = null;
+    else if(a === 'edit'){ PB.material = PL.material; PB.color = PL.color; PB.qty = PL.qty; PB.secs = JSON.parse(JSON.stringify(PL.secs)); PLANNER.sections.forEach(s => secState(s)); renderPlanner(); $('plannerSec').scrollIntoView({behavior:'smooth'}); }
+    invalidate(); refresh(); renderPlanner(); return;
+  }
   const b = e.target.closest('button[data-lid]'); if(!b) return;
   const l = cart.find(x => x.lid === parseInt(b.dataset.lid)); if(!l) return;
   const p = prod(l.pid);
@@ -389,15 +638,18 @@ function renderEst(){
   if(c.days === null) hint.textContent = 'Please order at least 5 days before your required date. Orders needed in 4 days or less have a ₱' + CONFIG.rushFee + ' rush fee.';
   else if(c.rush > 0) hint.textContent = '⚡ ' + (c.days < 0 ? 'That date has passed.' : c.days + ' day' + (c.days === 1 ? '' : 's') + ' from today') + ' — a ₱' + CONFIG.rushFee + ' rush fee applies (' + CONFIG.rushDays + ' days or less).';
   else hint.textContent = '✓ ' + c.days + ' days from today — no rush fee.';
-  if(!c.lines.length){ $('est').innerHTML = '<div class="note" style="margin:0;">Add items to see your estimate.</div>'; return; }
+  if(!c.lines.length && !c.pl){ $('est').innerHTML = '<div class="note" style="margin:0;">Add items to see your estimate.</div>'; return; }
   const row = (a, b, cls) => '<div class="r ' + (cls || '') + '"><span>' + a + '</span><span>' + b + '</span></div>';
-  let h = row('Subtotal (' + c.pieces + ' pc' + (c.pieces === 1 ? '' : 's') + ')', peso(c.subtotal));
+  let h = '';
+  if(c.lines.length) h += row('Subtotal (' + c.pieces + ' pc' + (c.pieces === 1 ? '' : 's') + ')', peso(c.printsSub));
   if(c.discount) h += row('Bulk discount (' + c.discPct + '% off)', '−' + peso(c.discount));
+  if(c.pl) h += row(esc(PLANNER.name) + ' × ' + c.pl.qty, c.pl.quoted ? 'to be quoted' : peso(c.pl.total));
   if(c.layoutTotal) h += row(layoutLabel(c), peso(c.layoutTotal));
   if(c.rush) h += row('Rush fee', peso(c.rush));
   h += row('Estimated total', peso(c.total), 'tt') + row('Down payment (' + Math.round(CONFIG.dpRate * 100) + '%)', peso(c.dp));
   const next = CONFIG.discounts.find(t => t[0] > c.pieces);
-  if(next) h += '<div class="s">🎉 Add ' + (next[0] - c.pieces) + ' more pc' + (next[0] - c.pieces === 1 ? '' : 's') + ' to get ' + next[1] + '% off.</div>';
+  if(next && c.lines.length) h += '<div class="s">🎉 Add ' + (next[0] - c.pieces) + ' more pc' + (next[0] - c.pieces === 1 ? '' : 's') + ' to get ' + next[1] + '% off.</div>';
+  if(c.pl && c.pl.quoted) h += '<div class="s">The planner’s price isn’t in this total yet. We’ll quote it after reviewing your choices.</div>';
   h += '<div class="s">This is an estimate. Shipping is paid by the buyer and isn’t included. We’ll confirm everything in your quote.</div>';
   $('est').innerHTML = h;
 }
@@ -410,9 +662,10 @@ function refresh(){
     const old = b.querySelector('.x'); if(old) old.remove();
     if(n > 0){ const x = document.createElement('span'); x.className = 'x'; x.textContent = '×' + n; b.appendChild(x); }
   }));
-  $('bar').style.display = c.lines.length ? 'block' : 'none';
-  $('barCount').textContent = c.lines.length + ' item' + (c.lines.length === 1 ? '' : 's') + ' · ' + c.pieces + ' pc' + (c.pieces === 1 ? '' : 's');
-  $('barTotal').textContent = 'Est. total ' + peso(c.total);
+  const items = c.lines.length + (c.pl ? 1 : 0);
+  $('bar').style.display = items ? 'block' : 'none';
+  $('barCount').textContent = items + ' item' + (items === 1 ? '' : 's') + ' · ' + c.pieces + ' pc' + (c.pieces === 1 ? '' : 's') + (c.pl ? ' + planner' : '');
+  $('barTotal').textContent = 'Est. total ' + peso(c.total) + (c.pl && c.pl.quoted ? ' + planner' : '');
   renderLines(); renderEst();
 }
 $('barGo').onclick = () => $('orderSec').scrollIntoView({behavior:'smooth'});
@@ -444,11 +697,17 @@ function summaryData(){
 function buildText(d){
   const c = d.c, L = ['⋆.˚✮ ORDER SUMMARY ✮˚.⋆', CONFIG.shop, '', 'Name: ' + d.name, 'X: ' + d.x, 'Email: ' + d.email, 'Number: ' + d.phone, 'Preferred contact: ' + d.reach, 'Needed by: ' + niceDate(d.needed) + (c.rush ? '  (RUSH)' : ''), 'Date: ' + d.date, '', 'Items:'];
   c.lines.forEach(x => { const t = desc(x.l); L.push('• ' + x.l.qty + ' ' + x.p.unit + (x.l.qty === 1 ? '' : 's') + ' × ' + t.name + (t.detail ? ' (' + t.detail + ')' : '') + ' @ ' + money(x.o.price) + ' = ' + peso(x.l.qty * x.o.price)); if(x.l.note) L.push('   ↳ ' + x.l.note); if(x.l.exc && x.l.qty < x.p.min) L.push('   ⚠ below the minimum of ' + x.p.min + ' — exception requested'); });
-  L.push('', 'Subtotal (' + c.pieces + ' pcs): ' + peso(c.subtotal));
+  if(c.pl){
+    L.push('• ' + c.pl.qty + ' × ' + PLANNER.name + (c.pl.quoted ? ' — price to be quoted' : ' @ ' + money(c.pl.unit) + ' = ' + peso(c.pl.total)));
+    c.pl.detail.forEach(t => L.push('   - ' + t));
+  }
+  L.push('');
+  if(c.lines.length) L.push('Subtotal (' + c.pieces + ' pcs): ' + peso(c.printsSub));
   if(c.discount) L.push('Bulk discount (' + c.discPct + '% off): -' + peso(c.discount));
+  if(c.pl && !c.pl.quoted) L.push(PLANNER.name + ': ' + peso(c.pl.total));
   if(c.layoutTotal) L.push(layoutLabel(c) + ': ' + peso(c.layoutTotal));
   if(c.rush) L.push('Rush fee: ' + peso(c.rush));
-  L.push('ESTIMATED TOTAL: ' + peso(c.total), Math.round(CONFIG.dpRate * 100) + '% down payment: ' + peso(c.dp));
+  L.push('ESTIMATED TOTAL: ' + peso(c.total) + (c.pl && c.pl.quoted ? ' (+ planner, to be quoted)' : ''), Math.round(CONFIG.dpRate * 100) + '% down payment: ' + peso(c.dp));
   if(d.notes) L.push('', 'Notes: ' + d.notes);
   L.push('', 'This is an order request, not a confirmed order yet.');
   return L.join('\n');
@@ -460,7 +719,7 @@ function wrap(ctx, text, maxW){
 }
 function drawSummary(d){
   const W = 1240, MIN_H = 1748, M = 92, INK = '#2B2118', SOFT = '#7A6D5C', ACC = '#8A5A2B';
-  const cv = document.createElement('canvas'); cv.width = W; cv.height = 5000;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = 6500;
   const ctx = cv.getContext('2d');
   const F = '"Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif';
   ctx.fillStyle = '#FBF7EF'; ctx.fillRect(0, 0, W, cv.height);
@@ -498,16 +757,29 @@ function drawSummary(d){
     ctx.fillText(String(x.l.qty), colQ, y0); ctx.fillText(money(x.o.price), colP, y0); ctx.fillText(peso(x.l.qty * x.o.price), colA, y0);
     y += 26; ctx.fillStyle = '#CDBFA6'; for(let xx = M; xx < W - M; xx += 12) ctx.fillRect(xx, y, 6, 2); y += 44;
   });
+  // the planner
+  if(c.pl){
+    const y0 = y;
+    font(700, 28); ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.fillText(PLANNER.name, M, y);
+    c.pl.detail.forEach(tx => { font(500, 23); ctx.fillStyle = SOFT; ctx.textAlign = 'left'; wrap(ctx, '• ' + tx, colQ - M - 60).forEach(ln => { y += 33; ctx.fillText(ln, M + 14, y); }); });
+    font(600, 28); ctx.fillStyle = INK; ctx.textAlign = 'right';
+    ctx.fillText(String(c.pl.qty), colQ, y0);
+    if(c.pl.quoted){ ctx.fillText('—', colP, y0); font(600, 24); ctx.fillStyle = ACC; ctx.fillText('To be quoted', colA, y0); }
+    else { ctx.fillText(money(c.pl.unit), colP, y0); ctx.fillText(peso(c.pl.total), colA, y0); }
+    y += 26; ctx.fillStyle = '#CDBFA6'; for(let xx = M; xx < W - M; xx += 12) ctx.fillRect(xx, y, 6, 2); y += 44;
+  }
   // totals
   const line = (label, val, bold) => { font(bold ? 700 : 500, bold ? 40 : 28); ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(label, M, y); ctx.textAlign = 'right'; ctx.fillText(val, colA, y); y += bold ? 62 : 42; };
   y += 4;
-  line('Subtotal (' + c.pieces + ' pc' + (c.pieces === 1 ? '' : 's') + ')', peso(c.subtotal));
+  if(c.lines.length) line('Subtotal (' + c.pieces + ' pc' + (c.pieces === 1 ? '' : 's') + ')', peso(c.printsSub));
   if(c.discount) line('Bulk discount (' + c.discPct + '% off)', '-' + peso(c.discount));
+  if(c.pl && !c.pl.quoted) line(PLANNER.name, peso(c.pl.total));
   if(c.layoutTotal) line(layoutLabel(c), peso(c.layoutTotal));
   if(c.rush) line('Rush fee', peso(c.rush));
   ctx.fillStyle = INK; ctx.fillRect(M, y - 8, W - 2*M, 2); y += 40;
   line('ESTIMATED TOTAL', peso(c.total), true);
   ctx.fillRect(M, y - 38, W - 2*M, 2);
+  if(c.pl && c.pl.quoted){ font(500, 22); ctx.fillStyle = ACC; ctx.textAlign = 'right'; ctx.fillText('+ ' + PLANNER.name + ' (price to be quoted)', colA, y - 8); y += 30; }
   line('Down payment (' + Math.round(CONFIG.dpRate * 100) + '%)', peso(c.dp));
   // extras
   const para = (title, text) => {
@@ -560,7 +832,7 @@ function validate(d){
   const bad = {f_name: !d.name, f_x: !d.x, f_email: !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email), f_phone: !d.phone, f_reach: !d.reach, f_needed: !d.needed};
   Object.keys(bad).forEach(id => $(id).classList.toggle('bad', bad[id]));
   const m = $('msg'); m.className = 'msg'; m.textContent = '';
-  if(!d.c.lines.length){ m.className = 'msg on'; m.textContent = 'Please tap at least one price to add an item.'; return false; }
+  if(!d.c.lines.length && !d.c.pl){ m.className = 'msg on'; m.textContent = 'Please tap at least one price (or build a planner) to add an item.'; return false; }
   if(d.c.lines.some(x => x.l.qty < effMin(x))){ m.className = 'msg on'; m.textContent = 'Some items are below their minimum order.'; return false; }
   if(Object.values(bad).some(Boolean)){ m.className = 'msg on'; m.textContent = 'Please fill in the highlighted fields.'; const f = document.querySelector('.field.bad'); if(f) f.scrollIntoView({behavior:'smooth', block:'center'}); return false; }
   return true;
@@ -588,12 +860,8 @@ $('shareBtn').onclick = async () => {
   if(!lastCanvas) return;
   try { const f = new File([await pngBlob(lastCanvas)], lastName + '.png', {type:'image/png'}); await navigator.share({files:[f], title:'Order summary', text:lastText}); } catch(e) {}
 };
-$('shareBtn').onclick = async () => {
-  if(!lastCanvas) return;
-  try { const f = new File([await pngBlob(lastCanvas)], lastName + '.png', {type:'image/png'}); await navigator.share({files:[f], title:'Order summary', text:lastText}); } catch(e) {}
-};
 
-// ⬇⬇⬇ PASTE THE NEW JS HERE ⬇⬇⬇
+/* ---------- send to Messenger / X ---------- */
 function copyImage(){
   try{
     return navigator.clipboard.write([new ClipboardItem({'image/png': pngBlob(lastCanvas)})]).then(()=>true).catch(()=>false);
@@ -611,11 +879,11 @@ function sendTo(url, where){
 }
 $('sendMsgr').onclick = () => sendTo(CONFIG.messengerLink, 'Messenger');
 $('sendX').onclick = () => sendTo(CONFIG.xLink, 'X');
-// ⬆⬆⬆ END ⬆⬆⬆
 
 renderTables();
-renderTables();
 $('coatNote').innerHTML = '<b>Uncoated</b> comes in glossy or matte paper. Coatings: glossy +' + money(COAT_ADDONS.glossy) + ', matte +' + money(COAT_ADDONS.matte) + ', special +' + money(COAT_ADDONS.special) + ' per piece.<br><b>Special coats:</b> ' + SPECIAL.map(esc).join(', ') + '.';
+PLANNER.sections.forEach(s => secState(s));
+renderPlanner();
 refresh();
 </script>
 </body>
