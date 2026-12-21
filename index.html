@@ -332,15 +332,15 @@ const PLANNER_RULES = {
     coffee:  {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
     matcha:  {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
     milktea: {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
-    mood:    {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
-    habit:   {one:[3,6,9,12,15], monthly:[3,6,9,12,15]},
-    sleep:   {one:[1,2,3,4,5], monthly:[6,12,18,24,30]},
+    mood: 0,
+    habit: 0,
+    sleep: 0
     monthly: 20,
     budget: 20,
     weekly: 30,
     daily: 30
   },
-  sheets: {recap:1, map:1, monthly:12, budget:12, weekly:null, daily:null}   // sheets a section adds (null = not counted yet)
+  sheets: {recap:1, map:1, mood:1, habit:1, sleep:1,monthly:12, budget:12, weekly:null, daily:null}   // sheets a section adds (null = not counted yet)
 };
 const PLANNER = {
   name: 'The Almost Planner',
